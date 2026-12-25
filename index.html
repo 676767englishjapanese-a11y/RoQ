@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robux</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap');
+
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;background:#fff;padding:22px 0;
+  font-family:Montserrat,"Noto Sans JP",-apple-system,sans-serif;color:#111}
+button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inherit}
+
+.phone{position:relative;width:390px;height:844px;background:#fff;border-radius:34px;border:1px solid #D8D8D8;
+  overflow:hidden;box-shadow:0 0 0 7px #0B0C0E}
+.screen{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-bottom:60px}
+
+.topband{position:relative;background:#F4F5F6}
+.balrow{display:flex;align-items:center;gap:10px;padding:11px 14px}
+.xcircle{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.13);flex:none}
+.bal{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;letter-spacing:-.6px}
+.bal svg{display:block}
+.sendbtn{margin-left:auto;display:flex;align-items:center;gap:7px;background:#DDE0E5;border-radius:10px;
+  padding:8px 13px;font-size:15px;font-weight:700;color:#2A2E36}
+.sendbtn svg{display:block}
+
+.hero{padding:14px 14px 20px;
+  background-image:repeating-linear-gradient(-4deg,#EFEFEF 0 1px,transparent 1px 78px),
+                   repeating-linear-gradient(86deg,#F2F2F2 0 1px,transparent 1px 82px)}
+.hero h1{margin:0;font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-1.5px}
+.l1{white-space:nowrap}
+
+.sec{padding:0 14px;margin-top:18px}
+.sec.tight{margin-top:13px}
+.pkgtitle{font-size:22px;font-weight:800;letter-spacing:-.6px;margin:0 0 9px}
+.legal{font-size:14px;line-height:1.7;margin:0;color:#1A1A1A}
+h2{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:0 0 11px}
+
+.pkgcard{border:1.5px solid #E8E9EB;border-radius:18px;padding:6px 16px}
+.prow{display:flex;align-items:center;justify-content:space-between;padding:11px 0}
+.amt{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:-.9px}
+.amt svg{display:block}
+.pbtn{background:#E6E7E9;border-radius:10px;padding:11px 16px;font-size:14.5px;font-weight:700;min-width:104px;text-align:center}
+
+.faq{display:flex;flex-direction:column;gap:9px}
+.item{border:1.5px solid #E8E9EB;border-radius:10px;overflow:hidden}
+.q{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;width:100%;
+  padding:16px 15px;font-size:17px;font-weight:700;color:#393B3D;text-align:left;line-height:1.5}
+.q svg{flex:none;margin-top:3px;transition:transform .18s}
+.item.open .q svg{transform:rotate(180deg)}
+.ab{display:none;padding:0 15px 16px;color:#393B3D;font-size:17px;line-height:1.85}
+.item.open .ab{display:block}
+.ab p{margin:0 0 14px}
+.ab p:last-child{margin-bottom:0}
+
+.tail{height:18px}
+
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(10,11,13,.42);opacity:0;pointer-events:none;
+  transition:opacity .32s ease;z-index:19}
+.scrim.show{opacity:1;pointer-events:auto}
+
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:94%;background:#fff;
+  border-radius:24px 24px 0 0;transform:translateY(102%);
+  transition:transform .32s cubic-bezier(.2,.85,.25,1);
+  display:flex;flex-direction:column;overflow:hidden;z-index:20;
+  box-shadow:0 -8px 30px rgba(0,0,0,.16)}
+.sheet.show{transform:none}
+.grab{width:36px;height:4px;border-radius:2px;background:#D9DADD;margin:9px auto 0;flex:none}
+
+.panel{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#pSearch{min-height:620px}
+
+.shead{display:flex;align-items:center;gap:10px;padding:13px 18px 11px}
+.shead .mk{width:22px;height:22px;color:#222224;flex:none}
+.shead .mk svg{width:100%;height:100%;display:block}
+.stitle{font-size:17px;font-weight:700;letter-spacing:-.5px}
+.sbal{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
+.sbal svg{display:block}
+.sx{width:30px;height:30px;border-radius:50%;background:#F1F2F4;display:flex;align-items:center;
+  justify-content:center;flex:none;margin-left:4px}
+
+.searchwrap{display:flex;align-items:center;gap:9px;margin:4px 18px 0;padding:12px 14px;
+  border:1.5px solid #E3E4E6;border-radius:999px}
+.searchwrap input{flex:1;border:0;outline:none;font:inherit;font-size:15px;background:none;color:#111}
+.searchwrap input::placeholder{color:#9A9DA2}
+.searchwrap svg{flex:none}
+
+.listlabel{margin:18px 18px 4px;font-size:13px;font-weight:700;color:#6B6E73}
+.results{padding:0 18px 22px}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 2px;text-align:left}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.rname{font-size:15px;font-weight:600}
+.empty{margin:16px 0;font-size:13.5px;color:#8A8D92;text-align:center}
+
+/* amount */
+#pAmount{padding:16px 20px 22px;text-align:center}
+.bigav{width:68px;height:68px;border-radius:50%;margin:6px auto 0;display:flex;align-items:center;justify-content:center}
+.pname{font-size:19px;font-weight:700;margin-top:12px;letter-spacing:-.4px}
+
+.amountrow{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:26px}
+.amountrow svg{display:block;flex:none}
+.amtwrap{position:relative;display:inline-flex;align-items:center;padding-right:5px}
+.mirror{font-size:50px;font-weight:800;letter-spacing:-2px;line-height:1;white-space:pre}
+.mirror .cm{display:inline-block;width:7px;height:5px;background:#111;transform:skewX(-26deg);
+  margin:0 3px;position:relative;top:-2px}
+#amount{position:absolute;inset:0;width:100%;height:100%;border:0;outline:none;padding:0;
+  background:none;font:inherit;font-size:50px;font-weight:800;letter-spacing:-2px;
+  color:transparent;caret-color:transparent;text-align:left}
+.caret{position:absolute;right:1px;top:50%;transform:translateY(-50%);width:2.5px;height:46px;
+  background:#2F5BD8;border-radius:1px;opacity:0;pointer-events:none}
+.amtwrap.focused .caret{opacity:1;animation:blink 1.06s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+.chips{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.chip{display:flex;align-items:center;gap:5px;background:#F1F2F4;border-radius:10px;
+  padding:10px 12px;font-size:14px;font-weight:600}
+.chip svg{display:block}
+
+.nextbtn{width:100%;height:50px;border-radius:10px;background:#EDEFF1;color:#A9AEB5;
+  font-size:16px;font-weight:700;margin-top:24px;transition:background .16s,color .16s}
+.nextbtn.live{background:#1F4ED8;color:#fff}
+
+.note{margin:12px 0 0;font-size:13px;line-height:1.6;color:#8A8D92}
+
+/* confirm */
+#pConfirm{padding:16px 20px 24px;text-align:center}
+.cav{width:84px;height:84px;border-radius:50%;margin:4px auto 0;display:flex;align-items:center;justify-content:center}
+.cname{font-size:20px;font-weight:700;margin-top:12px;letter-spacing:-.4px}
+.chandle{font-size:14.5px;color:#7A7D82;margin-top:2px}
+.cmeta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;
+  font-size:13px;color:#7A7D82}
+.cmeta svg{display:block;flex:none}
+.cmeta .dot{width:1px;height:12px;background:#D9DADD;margin:0 3px}
+
+.camount{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px}
+.camount svg{display:block;flex:none}
+.cnum{font-size:44px;font-weight:800;letter-spacing:-1.8px;line-height:1}
+.cnum .cm{display:inline-block;width:6px;height:4.5px;background:#111;transform:skewX(-26deg);
+  margin:0 2.5px;position:relative;top:-2px}
+
+.crecip{margin:12px 0 0;font-size:14.5px;color:#3A3B3D}
+
+.cbtns{display:flex;gap:10px;margin-top:26px}
+.csend{flex:1.55;height:50px;border-radius:10px;background:#1F4ED8;color:#fff;font-size:16px;font-weight:700}
+.cedit{flex:1;height:50px;border-radius:10px;background:#2B2D31;color:#fff;font-size:16px;font-weight:700}
+
+/* toast */
+.toast{position:absolute;top:10px;left:12px;right:12px;display:flex;align-items:center;gap:10px;
+  background:#1B1D21;color:#fff;border-radius:12px;padding:13px 14px;
+  transform:translateY(-150%);transition:transform .3s cubic-bezier(.2,.85,.25,1);z-index:30;
+  box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.toast.show{transform:none}
+.toast p{margin:0;font-size:13.5px;line-height:1.5;flex:1}
+.toast svg{flex:none}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="screen">
+    <div class="topband">
+      <div class="balrow">
+        <button class="xcircle" id="topx" aria-label="閉じる">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A2E36" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="bal"><span id="balIcon"></span><b id="bal">28</b></div>
+        <button class="sendbtn" id="openSend">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2A2E36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4.2"/><path d="M7.4 8.8L12 4.2l4.6 4.6"/><path d="M6.5 20h11"/></svg>
+          <span>送信</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero"><h1><span class="l1">ロバックスが最大</span><br>25%増</h1></div>
+
+    <div class="sec">
+      <h2 class="pkgtitle">Robuxパッケージ</h2>
+      <p class="legal">Robuxを購入すると、仲裁条項と撤回ポリシーを含む当社の利用規約に同意したものとみなされます。</p>
+    </div>
+
+    <div class="sec tight"><div class="pkgcard" id="packs"></div></div>
+
+    <div class="sec">
+      <h2>よくあるご質問</h2>
+      <div class="faq">
+        <div class="item">
+          <button class="q" aria-expanded="false" aria-controls="a1">
+            <span>Robuxとは何ですか？</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3A3B3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+          </button>
+          <div class="ab" id="a1">
+            <p>Robuxは、現地通貨またはRobloxギフトカードのクレジットを使用して購入できる仮想通貨です。これにより、ユーザーはアバターをカスタマイズしたり、バーチャル空間で特別な能力やアイテムを購入したりできます。</p>
+          </div>
+        </div>
+        <div class="item">
+          <button class="q" aria-expanded="false" aria-controls="a2">
+            <span>自分のRobuxはどこで確認できますか？</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3A3B3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+          </button>
+          <div class="ab" id="a2">
+            <p>Robuxの残高と取引履歴は、取引ページで確認できます。</p>
+            <p>デスクトップとモバイルアプリでは、Robuxを購入または獲得したアカウントにログインし、アプリの右上にあるRobuxアイコンをタップすると、上部にRobuxの残高が表示されます。</p>
+            <p>ウェブブラウザでは、Robuxを購入または獲得したアカウントにログインすると、右上隅にRobuxの残高が表示されます。</p>
+          </div>
+        </div>
+        <div class="item">
+          <button class="q" aria-expanded="false" aria-controls="a3">
+            <span>Robux（ロバックス）に有効期限はありますか？</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3A3B3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+          </button>
+          <div class="ab" id="a3">
+            <p>Robuxに有効期限はありません。購入後は、使用するまでユーザーのアカウントに保存されます。Robuxは保持しておくことができ、いつでも利用できます。</p>
+          </div>
+        </div>
+        <div class="item">
+          <button class="q" aria-expanded="false" aria-controls="a4">
+            <span>ギフトカードの使用方法を教えてください。</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3A3B3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+          </button>
+          <div class="ab" id="a4">
+            <p>Robloxギフトカードは、ブラウザからroblox.com/redeemにアクセスして利用することができます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="tail"></div>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Robuxを送信">
+    <div class="grab"></div>
+
+    <div class="panel" id="pSearch">
+      <div class="shead">
+        <span class="mk" id="m1"></span>
+        <span class="stitle">Robuxを送信</span>
+        <span class="sbal"><span id="c1"></span><b id="sbal">28</b></span>
+        <button class="sx" id="x1" aria-label="閉じる">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2A2E36" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="searchwrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8A8D92" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4.4 4.4"/></svg>
+        <input id="search" type="search" placeholder="サーチ" autocomplete="off">
+      </div>
+      <p class="listlabel" id="listLabel">自分の友達（0人）</p>
+      <div class="results" id="results"></div>
+    </div>
+
+    <div class="panel" id="pAmount" hidden>
+      <div class="shead">
+        <span class="mk" id="m2"></span>
+        <span class="stitle">Robuxを送信</span>
+        <span class="sbal"><span id="c2"></span><b id="sbal2">28</b></span>
+      </div>
+      <div class="bigav" id="bigav"></div>
+      <div class="pname" id="pname">roblox</div>
+      <div class="amountrow">
+        <span id="c3"></span>
+        <span class="amtwrap" id="amtwrap">
+          <span class="mirror" id="mirror" aria-hidden="true">0</span>
+          <input id="amount" inputmode="numeric" value="0" aria-label="送信するRobux数">
+          <span class="caret"></span>
+        </span>
+      </div>
+      <div class="chips">
+        <button class="chip" data-v="25"><span id="c6"></span>25</button>
+        <button class="chip" data-v="50"><span id="c7"></span>50</button>
+        <button class="chip" data-v="100"><span id="c8"></span>100</button>
+        <button class="chip" data-v="200"><span id="c9"></span>200</button>
+      </div>
+      <button class="nextbtn" id="nextbtn">次へ</button>
+      <p class="note">Robuxは手数料なしで即座に送信されます。</p>
+      <p class="note" style="margin-top:6px"><button id="backlink" style="text-decoration:underline;color:#8A8D92;font-size:13px">検索に戻る</button></p>
+    </div>
+
+    <div class="panel" id="pConfirm" hidden>
+      <div class="shead">
+        <span class="mk" id="m3"></span>
+        <span class="stitle">Robuxを送信</span>
+        <span class="sbal"><span id="c4"></span><b id="sbal3">28</b></span>
+      </div>
+      <div class="cav" id="cav"></div>
+      <div class="cname" id="cname">roblox</div>
+      <div class="chandle" id="chandle">@roblox</div>
+      <div class="cmeta">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7A7D82" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3 2.7-4.6 6-4.6s6 1.6 6 4.6"/><path d="M16 5.4a3.2 3.2 0 010 5.4"/><path d="M18 19c0-2.2-1-3.6-2.6-4.3"/></svg>
+        <span>共通の友達 0人</span>
+        <span class="dot"></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7A7D82" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.8v.2"/></svg>
+        <span>2025年に参加</span>
+      </div>
+      <div class="camount"><span id="c5"></span><span class="cnum" id="camt">0</span></div>
+      <p class="crecip">受信者には、<span id="camt2">0</span> Robuxが届きます。</p>
+      <div class="cbtns">
+        <button class="csend" id="csend">送信</button>
+        <button class="cedit" id="cedit">編集</button>
+      </div>
+      <p class="note">Robuxを送信するには年齢確認が必要です。一度送信すると、取り消せません。</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg>
+    <p>正常にRobuxが送信できました。</p>
+    <button id="toastx" aria-label="閉じる">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B9BCC1" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const RING = "M215 10 L420 115 L420 355 L215 460 L10 355 L10 115 Z M215 40 L390 135 L390 335 L215 430 L40 335 L40 135 Z";
+const BODY = "M215 75 L355 150 L355 310 L215 385 L75 310 L75 150 Z M162 178 H268 V285 H162 Z";
+const MARK = "M 47 146 L 36 139 Q 31 136 31 130 L 31 68 Q 31 62 36 59 L 95 24 Q 100 21 105 24 L 164 59 Q 169 62 169 68 L 169 130 Q 169 136 164 139 L 105 174 Q 100 177 95 174 L 78 164 Q 73 161 73 155 L 73 74 Q 73 69 78 69 L 122 69 Q 127 69 127 74 L 127 113 Q 127 118 122 118 L 101 118";
+
+const coin = (s, c) => `<svg width="${s}" height="${s * 470 / 430}" viewBox="0 0 430 470" fill="${c}"><path fill-rule="evenodd" d="${RING}"/><path fill-rule="evenodd" d="${BODY}"/></svg>`;
+const mark = () => `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="${MARK}"/></svg>`;
+
+document.getElementById('balIcon').innerHTML = coin(20, '#1C1F24');
+
+let balance = 28;
+const balEls = ['bal','sbal','sbal2','sbal3'].map(id => document.getElementById(id));
+const syncBal = () => balEls.forEach(el => el.textContent = balance.toLocaleString('en-US'));
+syncBal();
+
+['m1','m2','m3'].forEach(id => document.getElementById(id).innerHTML = mark());
+['c1','c2','c4','c6','c7','c8','c9'].forEach(id => document.getElementById(id).innerHTML = coin(15, '#111'));
+document.getElementById('c3').innerHTML = coin(46, '#111');
+document.getElementById('c5').innerHTML = coin(34, '#111');
+
+const PACKS = [
+  ['22,500','¥31,800'], ['10,000','¥15,800'], ['4,500','¥8,000'],
+  ['3,150','¥6,000'], ['1,700','¥3,200'], ['1,200','¥2,500'],
+  ['800','¥1,600'], ['400','¥800'], ['80','¥160'], ['40','¥80']
+];
+document.getElementById('packs').innerHTML = PACKS.map(([n,p]) => `
+  <div class="prow">
+    <div class="amt">${coin(22,'#1C1F24')}<b>${n}</b></div>
+    <button class="pbtn" data-n="${n.replace(/,/g,'')}">${p}</button>
+  </div>`).join('');
+
+document.querySelectorAll('.pbtn').forEach(b => b.addEventListener('click', () => {
+  balance += Number(b.dataset.n);
+  syncBal();
+}));
+
+document.querySelectorAll('.q').forEach(q => q.addEventListener('click', () => {
+  const item = q.closest('.item');
+  const open = item.classList.toggle('open');
+  q.setAttribute('aria-expanded', open ? 'true' : 'false');
+}));
+
+const sheet = document.getElementById('sheet');
+const scrim = document.getElementById('scrim');
+const pSearch = document.getElementById('pSearch');
+const pAmount = document.getElementById('pAmount');
+const pConfirm = document.getElementById('pConfirm');
+const search = document.getElementById('search');
+const results = document.getElementById('results');
+const listLabel = document.getElementById('listLabel');
+const amount = document.getElementById('amount');
+const mirror = document.getElementById('mirror');
+const amtwrap = document.getElementById('amtwrap');
+const nextbtn = document.getElementById('nextbtn');
+const toast = document.getElementById('toast');
+
+const AVA = ['#3E5C9A','#7A4B8C','#2E7A63','#9A5B3E','#4B4B8C'];
+const av = i => `<div class="av" style="background:linear-gradient(160deg,${AVA[i%5]}cc,${AVA[i%5]}66)">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#F2F3F4" opacity=".9"><circle cx="12" cy="8.6" r="4.1"/><path d="M12 14c-4.2 0-6.6 2.3-6.6 5.4h13.2C18.6 16.3 16.2 14 12 14Z"/></svg></div>`;
+const SIL = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#F2F3F4" opacity=".9"><circle cx="12" cy="8.6" r="4.1"/><path d="M12 14c-4.2 0-6.6 2.3-6.6 5.4h13.2C18.6 16.3 16.2 14 12 14Z"/></svg>`;
+
+const PLAYERS = ['roblox','RobloxFan123','BuilderDude','NoobMaster99','KreekCraft','LilNasX'];
+
+let current = 'roblox';
+let amtVal = 0;
+
+const showPanel = p => [pSearch, pAmount, pConfirm].forEach(x => x.hidden = x !== p);
+const fmt = n => n.toLocaleString('en-US');
+const fmtHTML = n => fmt(n).split('').map(ch => ch === ',' ? '<span class="cm"></span>' : ch).join('');
+
+const openSheet = () => {
+  scrim.classList.add('show');
+  sheet.classList.add('show');
+  search.value = '';
+  render('');
+  showPanel(pSearch);
+  setTimeout(() => search.focus({ preventScroll: true }), 340);
+};
+const closeSheet = () => {
+  scrim.classList.remove('show');
+  sheet.classList.remove('show');
+  amtwrap.classList.remove('focused');
+};
+
+function render(q) {
+  const term = q.trim().toLowerCase();
+  if (!term) {
+    listLabel.textContent = '自分の友達（0人）';
+    results.innerHTML = `<p class="empty">名前を入力してプレイヤーを検索</p>`;
+    return;
+  }
+  const hits = PLAYERS.filter(p => p.toLowerCase().includes(term));
+  listLabel.textContent = `検索結果（${hits.length}人）`;
+  results.innerHTML = hits.length
+    ? hits.map((p, i) => `<button class="row" data-name="${p}">${av(i)}<span class="rname">${p}</span></button>`).join('')
+    : `<p class="empty">該当するプレイヤーが見つかりません</p>`;
+  results.querySelectorAll('.row').forEach(r => r.addEventListener('click', () => pick(r.dataset.name)));
+}
+
+function paint() {
+  mirror.innerHTML = fmtHTML(amtVal);
+  amount.value = fmt(amtVal);
+  nextbtn.classList.toggle('live', amtVal > 0);
+}
+function setAmount(n) {
+  amtVal = Math.min(Math.max(n, 0), balance);
+  paint();
+}
+
+function pick(name) {
+  current = name;
+  const big = document.getElementById('bigav');
+  big.style.background = 'linear-gradient(160deg,#3E5C9Aaa,#3E5C9A44)';
+  big.innerHTML = SIL(36);
+  document.getElementById('pname').textContent = name;
+  setAmount(0);
+  showPanel(pAmount);
+}
+
+function toConfirm() {
+  const cav = document.getElementById('cav');
+  cav.style.background = 'linear-gradient(160deg,#2E3A55,#1A1E27)';
+  cav.innerHTML = SIL(46);
+  document.getElementById('cname').textContent = current;
+  document.getElementById('chandle').textContent = '@' + current;
+  document.getElementById('camt').innerHTML = fmtHTML(amtVal);
+  document.getElementById('camt2').textContent = fmt(amtVal);
+  amtwrap.classList.remove('focused');
+  showPanel(pConfirm);
+}
+
+let toastTimer;
+function showToast() {
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 5000);
+}
+
+function send() {
+  balance = Math.max(0, balance - amtVal);
+  syncBal();
+  closeSheet();
+  showToast();
+}
+
+document.getElementById('openSend').addEventListener('click', openSheet);
+document.getElementById('topx').addEventListener('click', () => {});
+document.getElementById('toastx').addEventListener('click', () => toast.classList.remove('show'));
+document.getElementById('x1').addEventListener('click', closeSheet);
+scrim.addEventListener('click', closeSheet);
+document.getElementById('backlink').addEventListener('click', () => { showPanel(pSearch); render(search.value); });
+document.getElementById('cedit').addEventListener('click', () => showPanel(pAmount));
+document.getElementById('csend').addEventListener('click', send);
+nextbtn.addEventListener('click', () => { if (amtVal > 0) toConfirm(); });
+
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => setAmount(Number(c.dataset.v))));
+search.addEventListener('input', e => render(e.target.value));
+amount.addEventListener('input', e => {
+  const v = e.target.value.replace(/\D/g, '');
+  setAmount(v === '' ? 0 : Number(v));
+});
+amount.addEventListener('focus', () => amtwrap.classList.add('focused'));
+amount.addEventListener('blur', () => amtwrap.classList.remove('focused'));
+
+paint();
+</script>
+</body>
+</html>
